@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- [D5 R.12] 02/12/2026: vestido 2.0 (guía de estilo 2.0): fondo marfil, sin el beige; cabecera con la figura de Locus Mundi y «LOCUS MUNDI»; botón principal en burdeos; fichas blancas con sombra suave. Sin cambios en el funcionamiento. Antes: arbol.html v1.5 (a04180e). -->
 <!-- arbol.html — Locus Mundi · Mi árbol genealógico
      24/11/2026 (D14): ?c= cuenta el canal de llegada, como en la web.
      Versión 1 · 05/11/2026 · Fase C, «Árbol genealógico, construcción II». A partir del prototipo validado
@@ -46,8 +47,8 @@
 <link rel="stylesheet" href="/vendor/fuentes/fuentes.css"/>
 <style>
 :root{
-  --navy:#1B3A6B; --gold:#C4932A; --gold2:#A87A1E; --goldl:#EAD9AE; --bg:#EDE0C4; --ink:#1A0E07;
-  --gran:#9A0117; --cream:#FAF7F0; --line:#D8C9A6; --muted:#6B5A45; --card:#FFFDF8;
+  --navy:#1B3A6B; --gold:#C4932A; --gold2:#A87A1E; --goldl:#EAD9AE; --bg:#FAF6EF; --ink:#1A0E07;
+  --gran:#9A0117; --cream:#FAF6EF; --line:#E3D6BE; --muted:#6B5440; --card:#FFFFFF; --burdeos:#8E1B24; /* [D5] antes: --bg:#EDE0C4; --cream:#FAF7F0; --line:#D8C9A6; --muted:#6B5A45; --card:#FFFDF8 */
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -58,11 +59,12 @@ button,input,select,textarea{font:inherit;color:inherit}
 .wrap{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
 /* cabecera */
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--cream);border-bottom:1px solid var(--line)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(250,246,239,.96);backdrop-filter:blur(10px);border-bottom:1px solid #EADFCB}
 header .wrap{display:flex;align-items:center;gap:10px;padding-block:8px}
 header svg.ico{width:34px;height:34px;flex:none}
+header img.lm-fig{width:40px;height:40px;flex:none;object-fit:contain} /* [D5] la figura de Locus Mundi, como en la web */
 header h1{font-size:1.18rem;flex:1;min-width:0;line-height:1.1}
-header h1 .marca{display:block;width:max-content;text-decoration:none;font-family:"Crimson Pro",serif;font-size:.72rem;color:var(--muted);font-weight:400;letter-spacing:.06em;text-transform:uppercase}
+header h1 .marca{display:block;width:max-content;text-decoration:none;font-family:"Cormorant Garamond",Georgia,serif;font-size:.8rem;color:var(--navy);font-weight:600;letter-spacing:.16em;text-transform:uppercase} /* [D5] antes: Crimson, .72rem, gris, «← Locus Mundi» */
 .idiomas{display:flex;flex:none;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--card)} /* v1.4: selector de idioma */
 .idiomas a{padding:3px 7px;font-size:.72rem;font-weight:600;letter-spacing:.04em;text-decoration:none;color:var(--navy)}
 .idiomas a.on{background:var(--navy);color:#fff}
@@ -74,11 +76,11 @@ header h1 .marca{display:block;width:max-content;text-decoration:none;font-famil
 .tramos a:not(.on){border-color:var(--line)}
 
 main{padding-block:14px 120px}
-.mini{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:6px 4px 0;margin-bottom:14px}
+.mini{background:#fff;border:1px solid #EADFCB;border-radius:16px;padding:6px 4px 0;margin-bottom:14px;box-shadow:0 6px 24px rgba(60,40,20,.07)}
 .mini svg{display:block;width:100%;height:auto;max-width:100%}
 .mini circle.b{cursor:pointer}
 
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card{background:var(--card);border:1px solid #EADFCB;border-radius:16px;padding:16px;box-shadow:0 6px 24px rgba(60,40,20,.07)}
 .fhead{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
 .fhead > div{min-width:0}
 .tramo{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2);font-weight:600}
@@ -134,10 +136,11 @@ input:disabled{background:#F2ECDF;color:var(--muted)}
 .x{border:none;background:none;color:var(--gran);cursor:pointer;font-size:.88rem;padding:2px 4px}
 
 /* nav inferior */
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--cream);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(250,246,239,.97);border-top:1px solid #EADFCB;padding-bottom:env(safe-area-inset-bottom,0px)}
 .nav .wrap{display:flex;justify-content:space-between;gap:10px;padding-block:10px}
-.btn{border:none;border-radius:11px;padding:11px 18px;cursor:pointer;font-size:1.02rem;font-weight:600}
-.btn.p{background:var(--navy);color:var(--cream)}
+.btn{border:none;border-radius:12px;min-height:44px;padding:11px 18px;cursor:pointer;font-size:1.02rem;font-weight:600}
+.btn.p{background:var(--burdeos);color:#fff;box-shadow:0 6px 18px rgba(142,27,36,.25)} /* [D5] acción principal en burdeos; antes, azul */
+.btn.p:disabled{box-shadow:none}
 .btn.s{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
 .btn.g{background:var(--gold);color:#fff}
 .btn:disabled{opacity:.35;cursor:default}
@@ -148,6 +151,7 @@ input:disabled{background:#F2ECDF;color:var(--muted)}
 .hero svg{width:96px;height:96px}
 .hero h2{font-size:2rem;margin:6px 0 10px}
 .hero p{margin:0 auto 18px;max-width:28em}
+@media(max-width:600px){.hero{padding-block:18px 8px}.hero h2{margin:10px 0 14px}.hero p{font-size:16px;line-height:1.6;max-width:21em;margin-bottom:26px}.hero .stack{gap:12px}.priv{margin-top:28px}} /* [D5] móvil: la frase, más pequeña, y más aire (Javier, 02/12) */
 .priv{font-size:.88rem;color:var(--muted);text-align:center;margin:22px auto 0;max-width:30em}
 .small{font-size:.9rem;text-align:center}
 .small button{color:var(--muted);text-decoration:underline;font-weight:400}
@@ -197,7 +201,7 @@ html,body{margin:0}
 
 <header>
   <div class="wrap">
-    <a href="/" aria-label="Locus Mundi" style="display:flex"><svg class="ico"><use href="#ico"/></svg></a>
+    <a href="/" class="marca-lm" aria-label="Locus Mundi" style="display:flex"><img class="lm-fig" alt="" src="data:image/png;base64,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"></a><!-- [D5] antes: el icono del Árbol (#ico), que sigue en la entrada -->
     <h1><a id="h-marca" class="marca" href="/">← Locus Mundi</a><span id="h-titulo">Mi árbol genealógico</span></h1>
     <nav class="idiomas" id="h-idiomas" translate="no" aria-label="Idioma · Language"></nav>
     <button class="hbtn" data-act="guardar" id="hguardar" hidden>Guardar</button>
@@ -232,7 +236,7 @@ html,body{margin:0}
 const TEXTOS={es:{
   lang:'es',
   tituloPagina:'Mi árbol genealógico · Locus Mundi',
-  marca:'← Locus Mundi', titulo:'Mi árbol genealógico',
+  marca:'Locus Mundi', titulo:'Mi árbol genealógico',
   guardar:'Guardar', guardarAria:'Guardar mi árbol en un archivo',
   anterior:'‹ Anterior', siguiente:'Siguiente ›', terminarArbol:'Terminar Mi árbol ›', irFamilia:'Mi familia ›', verImagenes:'Ver mis imágenes ›',
   estudios:['Sin estudios reglados','Primarios','Secundarios / Bachillerato','Formación profesional','Universitarios','No lo sé'],
@@ -314,7 +318,7 @@ const TEXTOS={es:{
 ca:{
   lang:'ca',
   tituloPagina:'El meu arbre genealògic · Locus Mundi',
-  marca:'← Locus Mundi', titulo:'El meu arbre genealògic',
+  marca:'Locus Mundi', titulo:'El meu arbre genealògic',
   guardar:'Desar', guardarAria:'Desar el meu arbre en un fitxer',
   anterior:'‹ Anterior', siguiente:'Següent ›', terminarArbol:'Acabar El meu arbre ›', irFamilia:'La meva família ›', verImagenes:'Veure les meves imatges ›',
   estudios:['Sense estudis reglats','Primaris','Secundaris / Batxillerat','Formació professional','Universitaris','No ho sé'],
@@ -396,7 +400,7 @@ ca:{
 gl:{
   lang:'gl', borrador:true,
   tituloPagina:'A miña árbore xenealóxica · Locus Mundi',
-  marca:'← Locus Mundi', titulo:'A miña árbore xenealóxica',
+  marca:'Locus Mundi', titulo:'A miña árbore xenealóxica',
   guardar:'Gardar', guardarAria:'Gardar a miña árbore nun ficheiro',
   anterior:'‹ Anterior', siguiente:'Seguinte ›', terminarArbol:'Rematar A miña árbore ›', irFamilia:'A miña familia ›', verImagenes:'Ver as miñas imaxes ›',
   estudios:['Sen estudos regrados','Primarios','Secundarios / Bacharelato','Formación profesional','Universitarios','Non o sei'],
@@ -478,7 +482,7 @@ gl:{
 eu:{
   lang:'eu', borrador:true,
   tituloPagina:'Nire zuhaitz genealogikoa · Locus Mundi',
-  marca:'← Locus Mundi', titulo:'Nire zuhaitz genealogikoa',
+  marca:'Locus Mundi', titulo:'Nire zuhaitz genealogikoa',
   guardar:'Gorde', guardarAria:'Gorde nire zuhaitza fitxategi batean',
   anterior:'‹ Aurrekoa', siguiente:'Hurrengoa ›', terminarArbol:'Amaitu Nire zuhaitza ›', irFamilia:'Nire familia ›', verImagenes:'Ikusi nire irudiak ›',
   estudios:['Ikasketa arautu gabe','Lehen mailakoak','Bigarren mailakoak / Batxilergoa','Lanbide heziketa','Unibertsitatekoak','Ez dakit'],
@@ -560,7 +564,7 @@ eu:{
 en:{
   lang:'en',
   tituloPagina:'My family tree · Locus Mundi',
-  marca:'← Locus Mundi', titulo:'My family tree',
+  marca:'Locus Mundi', titulo:'My family tree',
   guardar:'Save', guardarAria:'Save my tree to a file',
   anterior:'‹ Back', siguiente:'Next ›', terminarArbol:'Finish My tree ›', irFamilia:'My family ›', verImagenes:'See my images ›',
   estudios:['No formal schooling','Primary','Secondary / High school','Vocational training','University','I don’t know'],
@@ -660,7 +664,7 @@ window.addEventListener('unhandledrejection',e=>errorNavegador('promesa: '+((e&&
 
 /* textos fijos de la página */
 document.documentElement.lang=T.lang; document.title=T.tituloPagina;
-$('#h-marca').textContent=T.marca; if(IDIOMA!=='es')$('#h-marca').href='/?lang='+IDIOMA; /* v1.4: antes, solo en */ $('#h-titulo').textContent=T.titulo;
+$('#h-marca').textContent=T.marca; if(IDIOMA!=='es'){$('#h-marca').href='/?lang='+IDIOMA; document.querySelectorAll('.marca-lm').forEach(a=>a.href='/?lang='+IDIOMA);} /* [D5] también la figura */ /* v1.4: antes, solo en */ $('#h-titulo').textContent=T.titulo;
 /* v1.4: selector de idioma (los del diccionario); se conserva el paso (#…) y el árbol, que está en este dispositivo */
 $('#h-idiomas').innerHTML=Object.keys(TEXTOS).filter(k=>!TEXTOS[k].borrador||k===IDIOMA).map(k=>'<a href="?lang='+k+'" data-lang="'+k+'"'+(k===IDIOMA?' class="on" aria-current="true"':'')+'>'+k.toUpperCase()+'</a>').join('');
 $('#h-idiomas').addEventListener('click',e=>{const a=e.target.closest('a[data-lang]'); if(!a)return; e.preventDefault(); if(a.dataset.lang!==IDIOMA)location.href='?lang='+a.dataset.lang+location.hash;});
