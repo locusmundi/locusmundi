@@ -43,6 +43,10 @@
       "destination": "/api/contador-historias?pagina=archivo&id=:id"
     },
     {
+      "source": "/regalo",
+      "destination": "/api/contador-historias?pagina=regalo"
+    },
+    {
       "source": "/arbol",
       "destination": "/arbol.html"
     },
