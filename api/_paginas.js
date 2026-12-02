@@ -1,4 +1,7 @@
 // api/_paginas.js — Locus Mundi
+// Versión 1.6 · 02/12/2026 · D5: /regalo (página del Plan Familiar, con dos caras en la web). Cabecera propia
+//  para compartir (título, descripción, idioma con ?lang=en|ca; de Navidad hasta el 7/1/2027) y la pantalla de
+//  carga sin la presentación del Inicio. La dirección no se toca (la web lee ?c=, el código, y ?lang=).
 // Versión 1.5 · 24/11/2026 · Al pasar a la dirección de la web (replaceState), se conservan «c» (canal) y
 //  «regalar»: antes se perdían en /libro/<id>, /en y /ca, y las visitas etiquetadas no contaban (D14).
 // Versión 1.4 · 23/11/2026 · /ca: Inicio en catalán para los buscadores (como /en), con hreflang ca en el
@@ -80,7 +83,7 @@ function cambiarCabecera(html, d) {
   }
   html = html.replace(/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${esc(d.url)}"/>`);
   if (d.sinIdiomas) html = html.replace(/<link rel="alternate" hreflang="[^"]*"[^>]*>\n?/g, '');
-  const extra = scriptDireccion(d.direccionWeb) + '\n' + // v1.5
+  const extra = (d.direccionWeb ? scriptDireccion(d.direccionWeb) + '\n' : '') + // v1.5; v1.6: sin dirección (/regalo), sin script
     (d.datos ? `<script type="application/ld+json">${JSON.stringify(d.datos).replace(/</g, '\\u003c')}</script>\n` : '');
   return html.replace('</head>', extra + '</head>');
 }
@@ -136,6 +139,28 @@ function inicioIdioma(res, idioma) {
     `<p style="font-family:var(--serif);font-style:italic;font-size:1.2rem;color:var(--ink)">${esc(d.lema)}</p>\n` +
     `<p style="font-family:var(--body);color:var(--muted);line-height:1.5">${d.texto}</p>\n` +
     CARGA(d.carga));
+  return enviarHtml(res, html, 200);
+}
+
+// ---- Regalo (/regalo, v1.6) ----------------------------------------------------------------
+const NAVIDAD_HASTA = Date.parse('2027-01-07T00:00:00+01:00'); // como en index.html
+const REGALO = {
+  es: { locale: 'es_ES', titulo: 'Regala el Plan Familiar – Locus Mundi', tituloNav: 'Regala una historia esta Navidad – Locus Mundi',
+    descripcion: 'El Plan Familiar de Locus Mundi: para que alguien a quien quieres escriba y publique su vida.', carga: 'Cargando Locus Mundi…' },
+  en: { locale: 'en_GB', titulo: 'Gift the Family Plan – Locus Mundi', tituloNav: 'Give a story this Christmas – Locus Mundi',
+    descripcion: "Locus Mundi's Family Plan: so that someone you love can write and publish their life story.", carga: 'Loading Locus Mundi…' },
+  ca: { locale: 'ca_ES', titulo: 'Regala el Pla Familiar – Locus Mundi', tituloNav: 'Regala una història aquest Nadal – Locus Mundi',
+    descripcion: 'El Pla Familiar de Locus Mundi: perquè algú que estimes escrigui i publiqui la seva vida.', carga: 'Carregant Locus Mundi…' }
+};
+function regalo(res, lang) {
+  const idioma = REGALO[lang] ? lang : 'es';
+  const d = REGALO[idioma];
+  let html = leerPlantilla();
+  html = cambiarCabecera(html, {
+    lang: idioma, locale: d.locale, url: `${SITIO}/regalo${idioma === 'es' ? '' : '?lang=' + idioma}`, direccionWeb: null, sinIdiomas: true,
+    titulo: Date.now() < NAVIDAD_HASTA ? d.tituloNav : d.titulo, descripcion: d.descripcion
+  });
+  html = cambiarRaiz(html, MAIN + '\n' + CARGA(d.carga));
   return enviarHtml(res, html, 200);
 }
 
@@ -356,6 +381,7 @@ module.exports = async function paginas(req, res, url, llave) {
   const q = req.query || {};
   try {
     if (q.pagina === 'en' || q.pagina === 'ca') return inicioIdioma(res, q.pagina); // v1.4: antes, solo en
+    if (q.pagina === 'regalo') return regalo(res, String(q.lang || '').toLowerCase().slice(0, 2)); // v1.6
     if (q.pagina === 'libro') return await libro(res, String(q.id || ''), url, llave, q.lang);
     if (q.pagina === 'sitemap') return await mapa(res, url, llave);
     if (q.pagina === 'archivo') return q.id ? await archivoLibro(res, String(q.id), url, llave) : await archivoIndice(res, url, llave); // v1.3
