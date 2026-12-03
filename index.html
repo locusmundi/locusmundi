@@ -759,6 +759,8 @@ body:has(.wr-ed2){overflow-x:clip}
 .h3 h1,.h3 h2{font-family:var(--serif);font-weight:600}
 .h3-hero{position:relative;min-height:400px;overflow:hidden;background:var(--bg)} /* [2 bis] antes height:480px */
 .h3-foto{position:absolute;top:0;right:0;width:72%;height:100%;object-fit:cover;object-position:100% 72%;filter:saturate(.72) brightness(1.02)} /* [D3 2 quater] variante C: colores apagados y encuadre más bajo (antes: 100% 45%, sin filtro) */
+@media (min-width:1500px){.h3-foto{object-position:100% 45%}} /* [D6] pantallas anchas: la foto se recorta más y con el 72 % cortaba la cabeza */
+@media (min-width:1800px){.h3-foto{object-position:100% 28%}} /* [D6] para volver atrás, borrar estas dos líneas */
 .h3-velo{position:absolute;top:0;left:0;width:70%;height:100%;background:linear-gradient(90deg,#FAF6EF 0%,#FAF6EF 66%,rgba(250,246,239,0.8) 82%,rgba(250,246,239,0) 100%)}
 .h3-texto{position:relative;max-width:1360px;margin:0 auto;padding:30px 48px 36px}
 .h3-frase{margin:0;font-size:min(3.04rem,4.4vw);line-height:1.04;color:#1A1A1A}
