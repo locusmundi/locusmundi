@@ -1,4 +1,5 @@
 // api/asistente.js — Locus Mundi
+// Versión 8.6 · 04/12/2026 · D7 (oooo): la instrucción dice «writing assistant» (antes «editorial assistant»). Sin cambios de lógica.
 // Versión 8.5 · 31/10/2026 · Lista, pendiente (n): cada respuesta anota su gasto en registro_gasto
 // (servicio "asistente"), además de restar la tinta, para que el gasto de Google quede entero en la
 // tabla y lo cuente el fusible de lo de pago (20 €/día, api/_moderacion.js v1.6). Con ese fusible
@@ -264,7 +265,7 @@ function instruccionesPasaje({ interfaz, libro, nombre, tratamiento, duro }) {
   const trato = interfaz === 'EN' ? '' :
     ` Address the author as "${tratamiento}" (${tratamiento === 'usted' ? 'formal' : 'informal'} Spanish).`;
   return [
-    'You are the editorial assistant of Locus Mundi, an online library of autobiographies. You help the author, never replace them.',
+    'You are the writing assistant of Locus Mundi, an online library of autobiographies. You help the author, never replace them.',
     'When the author uploaded the book, the review flagged one passage. The Publication Terms ("Condiciones de Publicación") are the same for everyone; you help the author comply with them.',
     `1. "explicacion": in ${lenguaInterfaz}, one or two plain, kind sentences explaining why this passage was flagged, based on the reason given. You may use the author's first name (${nombre || 'unknown'}) once, naturally.${trato} No legal jargon. Do not lecture. When you mention the library, write "la Biblioteca" (in English, "the Library"), with a capital letter. Never write "normas de la Biblioteca", "reglas de la Biblioteca" or "Library rules": the rules are always "las Condiciones de Publicación" (in English, "the Publication Terms").`,
     duro

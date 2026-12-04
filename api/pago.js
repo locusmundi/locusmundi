@@ -1,4 +1,5 @@
 // api/pago.js — Locus Mundi
+// Versión 2.11 · 04/12/2026 · D7 (oooo): nombre del producto en Stripe, «Carga del Asistente de escritura» / «Writing Assistant top-up» (antes «Asistente editorial» / «Editorial Assistant»). Sin cambios de lógica.
 // Versión 2.10 · 14/11/2026 · (fff) Con Managed Payments, Stripe cobra su 3,5 % aparte y después del cargo: completarImportes
 //   lo suma a la comisión y lo resta del neto (venta real del 12/11: comisión 40 → 75, neto 786 → 751). Solo afecta a
 //   los resúmenes de ventas; el regalo devuelve sin comisión (api/_regalo.js) y no cambia.
@@ -76,7 +77,7 @@ const ORIGENES = ['https://www.locusmundi.com', 'https://locusmundi.com', 'https
 
 const NOMBRE = {
   fotos:     { ES: (n) => `Locus Mundi · ${n} fotos para tu libro`, EN: (n) => `Locus Mundi · ${n} photos for your book` },
-  asistente: { ES: (n) => `Locus Mundi · Carga del Asistente editorial (${n} €)`, EN: (n) => `Locus Mundi · Editorial Assistant top-up (€${n})` },
+  asistente: { ES: (n) => `Locus Mundi · Carga del Asistente de escritura (${n} €)`, EN: (n) => `Locus Mundi · Writing Assistant top-up (€${n})` },
   pdf:       { ES: () => 'Locus Mundi · Archivo imprimible (PDF), 15 descargas', EN: () => 'Locus Mundi · Printable file (PDF), 15 downloads' },
   plan_familiar: { ES: () => 'Locus Mundi · Plan Familiar de regalo', EN: () => 'Locus Mundi · Family Plan gift' }, // v2
 };

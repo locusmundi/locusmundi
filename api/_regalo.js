@@ -1,4 +1,5 @@
 // api/_regalo.js — Locus Mundi
+// Versión 1.9 · 04/12/2026 · D7 (oooo): «Asistente de escritura con IA» / «AI Writing Assistant» en los correos del regalo (antes «Asistente editorial de IA» / «AI editorial Assistant»). Sin cambios de lógica.
 // Versión 1.8 · 09/11/2026 · Precio del Plan Familiar: 25 € (antes 15 €; Javier, 09/11). Los correos a quien regala ya no
 //   llevan «15 €» escrito: dicen el importe real de la venta (importeTexto).
 // Versión 1.7 · 31/10/2026 · Firma corporativa (api/_firma.js) al pie de todos los correos (plantilla y texto plano); también
@@ -108,7 +109,7 @@ function correoInvitacion(r, tipo) {
     b = [p(`Hola, ${D}:`), p(`${R} te ha regalado el <b>Plan Familiar de Locus Mundi</b> para que escribas la historia de tu vida.`)];
     if (M) b.push(p(`${R} te escribe:`), cita(`«${M}»`));
     b.push(h('Qué es Locus Mundi'), p('Una biblioteca de autobiografías escritas por toda clase de personas, para que amigos, familiares y quienes vengan después puedan conocerte a través de tus recuerdos y con tus propias palabras.'),
-      h('Qué incluye tu regalo'), p('Crédito para el Asistente editorial de IA.<br>10 fotos para ilustrar tu libro.<br>El PDF de tu libro publicado, para imprimirlo o guardarlo.'),
+      h('Qué incluye tu regalo'), p('Crédito para el Asistente de escritura con IA.<br>10 fotos para ilustrar tu libro.<br>El PDF de tu libro publicado, para imprimirlo o guardarlo.'),
       h('Qué supone aceptarlo'), p('Tener una cuenta gratuita, ser mayor de edad y aceptar las Condiciones de Publicación. Tu libro solo se publica si tú quieres y cuando quieras. No hay compromisos ni cuotas.'),
       boton('Ver mi regalo', aceptar),
       p(`Si el botón no funciona, entra en <b>locusmundi.com/regalo</b> e introduce este código: <b>${cod}</b>`),
@@ -117,7 +118,7 @@ function correoInvitacion(r, tipo) {
     const pie = `Recibes este correo porque ${R} te ha regalado el Plan Familiar con esta dirección. Usamos tus datos solo para hacerte llegar el regalo. Consulta la <a href="${privacidad}" style="color:#6b5a45;">Política de privacidad</a>.`;
     t = texto([`Hola, ${r.destinatario_nombre}:`, `${r.regala_nombre} te ha regalado el Plan Familiar de Locus Mundi para que escribas la historia de tu vida.`,
       r.mensaje ? `${r.regala_nombre} te escribe: «${r.mensaje}»` : null,
-      'Qué incluye tu regalo: crédito para el Asistente editorial de IA, 10 fotos para ilustrar tu libro y el PDF de tu libro publicado.',
+      'Qué incluye tu regalo: crédito para el Asistente de escritura con IA, 10 fotos para ilustrar tu libro y el PDF de tu libro publicado.',
       `Ver mi regalo: ${aceptar}`, `O entra en locusmundi.com/regalo e introduce este código: ${cod}`,
       `¿No te interesa? ${noInteresa} — Devolveremos el importe a ${r.regala_nombre} y borraremos tus datos.`,
       `Tienes hasta el ${plazo}${meses} para aceptarlo. Pasado ese plazo, haremos lo mismo.`,
@@ -129,7 +130,7 @@ function correoInvitacion(r, tipo) {
   b = [p(`Hello ${D},`), p(`${R} has given you the <b>Locus Mundi Family Plan</b> so you can write the story of your life.`)];
   if (M) b.push(p(`${R} writes:`), cita(`“${M}”`));
   b.push(h('What Locus Mundi is'), p('A library of autobiographies written by all kinds of people, so that friends, family and those who come after can know you through your memories, in your own words.'),
-    h('What your gift includes'), p('Credit for the AI editorial Assistant.<br>10 photos to illustrate your book.<br>The PDF of your published book, to print or keep.'),
+    h('What your gift includes'), p('Credit for the AI Writing Assistant.<br>10 photos to illustrate your book.<br>The PDF of your published book, to print or keep.'),
     h('What accepting it means'), p('Having a free account, being of legal age and accepting the Publication Terms. Your book is published only if and when you choose. No commitments, no fees.'),
     boton('See your gift', aceptar),
     p(`If the button doesn't work, go to <b>locusmundi.com/regalo</b> and enter this code: <b>${cod}</b>`),
@@ -138,7 +139,7 @@ function correoInvitacion(r, tipo) {
   const pie = `You're receiving this email because ${R} gave you the Family Plan at this address. We use your details only to deliver the gift. See our <a href="${privacidad}" style="color:#6b5a45;">Privacy Policy</a>.`;
   t = texto([`Hello ${r.destinatario_nombre},`, `${r.regala_nombre} has given you the Locus Mundi Family Plan so you can write the story of your life.`,
     r.mensaje ? `${r.regala_nombre} writes: “${r.mensaje}”` : null,
-    'Your gift includes credit for the AI editorial Assistant, 10 photos to illustrate your book and the PDF of your published book.',
+    'Your gift includes credit for the AI Writing Assistant, 10 photos to illustrate your book and the PDF of your published book.',
     `See your gift: ${aceptar}`, `Or go to locusmundi.com/regalo and enter this code: ${cod}`,
     `Not interested? ${noInteresa} — We'll refund ${r.regala_nombre} and delete your details.`,
     `You have until ${plazo}${meses} to accept it. After that date, we'll do the same.`,
